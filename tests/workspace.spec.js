@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 const datasets=JSON.parse(await readFile(new URL('../dist/assets/datasets.json',import.meta.url),'utf8'));
-const first=datasets.cases.find(c=>c.id==='192514');
+const first=datasets.cases[0];
 const combined=(first.meshes.matrix_1.triangles+first.meshes.matrix_2.triangles).toLocaleString('en-US');
 async function ready(page){
  await page.goto('./');
@@ -31,7 +31,7 @@ test('expanded viewer preserves comparison and restores workspace with Escape',a
 
 test('frame buttons use sampled source indices, stop playback and respect endpoints',async({page})=>{
  await ready(page);
- const frames=datasets.cases.find(c=>c.id==='192514').frames;
+ const frames=datasets.cases[0].frames;
  await page.getByRole('button',{name:'Next sampled frame',exact:true}).click();
  await expect(page.locator('#original-frame')).toHaveText(String(frames[32].index).padStart(6,'0'));
  await page.getByRole('button',{name:'Previous sampled frame',exact:true}).click();

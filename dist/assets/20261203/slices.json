@@ -1,0 +1,275 @@
+{
+ "date": "20261203",
+ "axes": {
+  "depth": "away from the probe",
+  "across": "across the image width",
+  "along": "along the sweep (image-plane normal)"
+ },
+ "scope": "Rigid placement without landmarks; distances are residuals, not target errors.",
+ "volumes": [
+  {
+   "sweep": "164526",
+   "matrix": "matrix_1",
+   "kind": "cirs",
+   "title": "CIRS phantom",
+   "mask_label": "Tube mask",
+   "ct_label": "CT 1904",
+   "shape_depth_across_along": [
+    339,
+    203,
+    198
+   ],
+   "voxel_mm": 0.25,
+   "crop_start_zyx": [
+    10,
+    7,
+    18
+   ],
+   "mask_voxels": 690104,
+   "ct_window_hu": [
+    -30.0,
+    150.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/164526/matrix_1/ultrasound.u8.gz",
+     "sha256": "8165c1554394b517e3061a6f1a4538c7deadb3c557b777576d7f816db5285157",
+     "uncompressed_sha256": "7a81eba74616e9d5875cb64414cd33a6cb3c6fe640ab81067278218767dcee48",
+     "bytes": 4016415
+    },
+    "mask": {
+     "file": "assets/20261203/slices/164526/matrix_1/mask.u8.gz",
+     "sha256": "017b64b19ecd180aa298de508176b1c024511d6a360e6b331ee98ef043d00437",
+     "uncompressed_sha256": "5e3b4486862ef896465b2378d0f5f9d4b066873682945e6f70d7fa8e0eab806d",
+     "bytes": 34415
+    },
+    "ct": {
+     "file": "assets/20261203/slices/164526/matrix_1/ct.u8.gz",
+     "sha256": "3ffb203ebfc45da6da75ee19c80b512c53c9f19a6e4450f43a357f56e4fb7de3",
+     "uncompressed_sha256": "b61c0a1466945570ae658be1b9b2b304044e750dccd386d5777725314fc85e2b",
+     "bytes": 8192387
+    }
+   }
+  },
+  {
+   "sweep": "164526",
+   "matrix": "matrix_2",
+   "kind": "cirs",
+   "title": "CIRS phantom",
+   "mask_label": "Tube mask",
+   "ct_label": "CT 1904",
+   "shape_depth_across_along": [
+    329,
+    206,
+    272
+   ],
+   "voxel_mm": 0.25,
+   "crop_start_zyx": [
+    5,
+    6,
+    2
+   ],
+   "mask_voxels": 657381,
+   "ct_window_hu": [
+    -30.0,
+    150.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/164526/matrix_2/ultrasound.u8.gz",
+     "sha256": "bb46a180bb3bf84b194a96dd90f27f9655b891c6c1ead96c107543226154ec53",
+     "uncompressed_sha256": "4ecdcde13ffbb6708652e08c27c52a5ffb9dc2a6d456ab371b90d3cf1a9d3115",
+     "bytes": 4015641
+    },
+    "mask": {
+     "file": "assets/20261203/slices/164526/matrix_2/mask.u8.gz",
+     "sha256": "e8131d33946a18abcd4e2f9718f9b672410cfabf5cbbab6c6a5725c1e7ef3cdd",
+     "uncompressed_sha256": "254ffd449571490a97814cfd70f3f00cb63020d5185f5b54ed96e03026602bd3",
+     "bytes": 38362
+    },
+    "ct": {
+     "file": "assets/20261203/slices/164526/matrix_2/ct.u8.gz",
+     "sha256": "1f94d35ea5febc6bc709cfd97db03fb6e97d74a0dd1cdadc776c669bc1c7953a",
+     "uncompressed_sha256": "9105a8bfda01ce39a599a17a51a90508d6b38c2176f6f4582bcd99b839b1af86",
+     "bytes": 11128597
+    }
+   }
+  },
+  {
+   "sweep": "192447",
+   "matrix": "matrix_1",
+   "kind": "forearm",
+   "title": "Small forearm phantom",
+   "mask_label": "Bone mask",
+   "ct_label": "CT 1301",
+   "shape_depth_across_along": [
+    300,
+    154,
+    357
+   ],
+   "voxel_mm": 0.3,
+   "crop_start_zyx": [
+    7,
+    4,
+    23
+   ],
+   "mask_voxels": 145603,
+   "ct_window_hu": [
+    -500.0,
+    100.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/192447/matrix_1/ultrasound.u8.gz",
+     "sha256": "7795430ec6c6558e55c2fc609b4230bd8d8cd96ce2b8b8eca2424f21d2c62ad9",
+     "uncompressed_sha256": "e1bf339b0f009b07141a39f5adb8921d8ec3d17ff6e919be5aea5d3779cb6227",
+     "bytes": 6582876
+    },
+    "mask": {
+     "file": "assets/20261203/slices/192447/matrix_1/mask.u8.gz",
+     "sha256": "6ed1df02a9fee5cb7a5a9628cb04981adb5f30a1dec05a9cc7751f4b03d7b209",
+     "uncompressed_sha256": "e1a4ab5937aada6c8f63fe645273953b8ce0eb9d8ddcc4f47d5eb075d9d5c468",
+     "bytes": 28261
+    },
+    "ct": {
+     "file": "assets/20261203/slices/192447/matrix_1/ct.u8.gz",
+     "sha256": "a447c5e809ee16f9f296c04da544c8979afd6d24c6fbb8dd1b26c8d1f53f021a",
+     "uncompressed_sha256": "eea42f18c838e63589bfca0a379fce4652b66e8dc064371772155591f2e8d5fd",
+     "bytes": 2967083
+    }
+   }
+  },
+  {
+   "sweep": "192447",
+   "matrix": "matrix_2",
+   "kind": "forearm",
+   "title": "Small forearm phantom",
+   "mask_label": "Bone mask",
+   "ct_label": "CT 1301",
+   "shape_depth_across_along": [
+    291,
+    154,
+    426
+   ],
+   "voxel_mm": 0.3,
+   "crop_start_zyx": [
+    4,
+    4,
+    3
+   ],
+   "mask_voxels": 138867,
+   "ct_window_hu": [
+    -500.0,
+    100.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/192447/matrix_2/ultrasound.u8.gz",
+     "sha256": "39235f29fbdd9e70e4ac38a2fc4bc8f08ebbc276a90859d96dbbb51406bc560c",
+     "uncompressed_sha256": "5d40e80c86f3fa2f75a662590b4ffe4437b45696ca3cbc992a61f7cf383798e2",
+     "bytes": 6429069
+    },
+    "mask": {
+     "file": "assets/20261203/slices/192447/matrix_2/mask.u8.gz",
+     "sha256": "af5a955407ba3dd545ae8e285cf0f27587209888c299bd3df3c40588516369a0",
+     "uncompressed_sha256": "92808e699dde37ca8ef629f6e3b3806baec7567c9f44c843b8e2a4f813c1db4d",
+     "bytes": 30965
+    },
+    "ct": {
+     "file": "assets/20261203/slices/192447/matrix_2/ct.u8.gz",
+     "sha256": "41a917726f479c120f2fbb0b6ca44d55e84052f67a60ed9f423f23c473bf649a",
+     "uncompressed_sha256": "93c1ff150be02aedb22ca7249fe56e2c052923bf3dbb6377c995c0202486a935",
+     "bytes": 3605798
+    }
+   }
+  },
+  {
+   "sweep": "155423",
+   "matrix": "matrix_1",
+   "kind": "forearm",
+   "title": "Large forearm phantom",
+   "mask_label": "Bone mask",
+   "ct_label": "CT 1601",
+   "shape_depth_across_along": [
+    356,
+    346,
+    466
+   ],
+   "voxel_mm": 0.35,
+   "crop_start_zyx": [
+    6,
+    3,
+    6
+   ],
+   "mask_voxels": 78598,
+   "ct_window_hu": [
+    -500.0,
+    100.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/155423/matrix_1/ultrasound.u8.gz",
+     "sha256": "cef56248fadab784824a7eb0917d96500b63e0f703c16a477ad9b1f2d7f11dbb",
+     "uncompressed_sha256": "d3d45c1f666f5e44639e16fc4747adb1a845aefc53e526d674fc4eeea283cf92",
+     "bytes": 9219278
+    },
+    "mask": {
+     "file": "assets/20261203/slices/155423/matrix_1/mask.u8.gz",
+     "sha256": "b656f4a9326d0de6cb7c764776a8cc7f13fb495a69af7dcd313dbe7031a87d83",
+     "uncompressed_sha256": "85264630f445af33c8f6f4a3c7678b3a9a529fa088d1c98fda1cef6dfebbc4b5",
+     "bytes": 63123
+    },
+    "ct": {
+     "file": "assets/20261203/slices/155423/matrix_1/ct.u8.gz",
+     "sha256": "f2110dea90b88682406a3f7a9c84f4e5d89e886726ec230ab98fbda6626f595b",
+     "uncompressed_sha256": "549a945e651bf7412bfc8e9e5c90299a0fcb1c8c3f357e04b86ab221b87efb28",
+     "bytes": 7779672
+    }
+   }
+  },
+  {
+   "sweep": "155423",
+   "matrix": "matrix_2",
+   "kind": "forearm",
+   "title": "Large forearm phantom",
+   "mask_label": "Bone mask",
+   "ct_label": "CT 1601",
+   "shape_depth_across_along": [
+    360,
+    349,
+    502
+   ],
+   "voxel_mm": 0.35,
+   "crop_start_zyx": [
+    3,
+    3,
+    0
+   ],
+   "mask_voxels": 95404,
+   "ct_window_hu": [
+    -500.0,
+    100.0
+   ],
+   "files": {
+    "ultrasound": {
+     "file": "assets/20261203/slices/155423/matrix_2/ultrasound.u8.gz",
+     "sha256": "00279ef9945b8b7ac403318a96b46953af4db797724cae2c08e828c691c81d24",
+     "uncompressed_sha256": "393cc96b2068c01198f7f62c6dbf8713b6ed6abad8bca146278f914055e9851b",
+     "bytes": 9580489
+    },
+    "mask": {
+     "file": "assets/20261203/slices/155423/matrix_2/mask.u8.gz",
+     "sha256": "2a41beeb6823982c858a5da336d7f0128c6b215f3ec81b54ccfc034f49f147c5",
+     "uncompressed_sha256": "0bc49f3c4c0dbebd49f535a7acee32c3e78be3ca97ae889dc72eaf454259aba0",
+     "bytes": 73099
+    },
+    "ct": {
+     "file": "assets/20261203/slices/155423/matrix_2/ct.u8.gz",
+     "sha256": "0807c212781d1d88361023426712ba2e94c92bc032e833fc536081eeb01715d7",
+     "uncompressed_sha256": "4c40f2fec137feb48c9e0df4282171c1ffbb413f25280cb8fe9fd17c7bb82302",
+     "bytes": 8576299
+    }
+   }
+  }
+ ]
+}

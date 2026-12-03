@@ -1,7 +1,7 @@
-// Slicer-style 2D views of the bone mask: three orthogonal planes on the sweep's own 0.3 mm grid.
+// Slicer-style 2D views of the tube or bone mask: three orthogonal planes on each recording's own grid.
 // Red: one depth (looking down onto the sweep). Yellow: one position along the sweep (cut across it).
 // Green: one position across the sweep (cut along it). Clicking a view moves the other two planes.
-const INDEX_URL = './assets/20261108/slices.json?v=20261108';
+const INDEX_URL = './assets/20261203/slices.json?v=20261203';
 const MASK_RGB = [255, 122, 26];
 const $ = id => document.getElementById(id);
 const cache = new Map();
@@ -91,7 +91,7 @@ function draw(name) {
   canvas.dataset.maskPixels = String(maskPixels);
   const mm = (state.pos[view.fixed] * state.volume.voxel_mm).toFixed(1);
   $(`slice-${name}-position`).textContent = `${mm} mm`;
-  canvas.setAttribute('aria-label', `${canvas.dataset.title} at ${mm} mm, ${maskPixels} bone-mask pixels shown`);
+  canvas.setAttribute('aria-label', `${canvas.dataset.title} at ${mm} mm, ${maskPixels} mask pixels shown`);
   const slider = $(`slice-${name}-slider`);
   slider.max = String(n[view.fixed] - 1);
   slider.value = String(state.pos[view.fixed]);
@@ -113,18 +113,18 @@ async function load() {
   panel.setAttribute('aria-busy', 'true');
   const [d, a, l] = volume.shape_depth_across_along, voxels = d * a * l;
   try {
-    const mask = await fetchVolume(volume.files.mask, 'bone mask', voxels);
+    const mask = await fetchVolume(volume.files.mask, volume.mask_label.toLowerCase(), voxels);
     const background = await fetchVolume(volume.files[state.background],
-      state.background === 'ct' ? `CT ${volume.ct_series}` : 'ultrasound volume', voxels);
+      state.background === 'ct' ? volume.ct_label : 'ultrasound volume', voxels);
     if (token !== state.token) return;
     const keepPosition = state.volume && state.volume.sweep === volume.sweep && state.volume.matrix === volume.matrix;
     state.volume = volume;
     state.data = {mask, [state.background]: background};
     if (!keepPosition) state.pos = maskCentre(mask);
     drawAll();
-    const phantom = volume.phantom === 'big' ? 'big phantom' : 'small phantom';
+    const phantom = volume.title;
     setStatus(`Sweep ${volume.sweep} · ${volume.matrix === 'matrix_1' ? 'Matrix 1' : 'Matrix 2'} · ${phantom} · ` +
-      `${state.background === 'ct' ? `CT ${volume.ct_series} after the rigid fit` : 'compounded ultrasound'} · ` +
+      `${state.background === 'ct' ? `${volume.ct_label} after the rigid fit` : 'compounded ultrasound'} · ` +
       `${volume.mask_voxels.toLocaleString('en-US')} mask voxels`);
     panel.dataset.sliceReady = `${volume.sweep}/${volume.matrix}/${state.background}`;
   } catch (error) {
@@ -199,7 +199,7 @@ async function start() {
 
 function init() {
   if (!$('slice-panel')) return;
-  state.sweep = document.querySelector('[data-case].selected')?.dataset.case || '192514';
+  state.sweep = document.querySelector('[data-case].selected')?.dataset.case || null;
   wire();
   if ('ResizeObserver' in window) {
     const resize = new ResizeObserver(() => Object.keys(VIEWS).forEach(fit));

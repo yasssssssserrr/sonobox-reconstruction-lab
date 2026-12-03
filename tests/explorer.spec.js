@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const datasets=JSON.parse(await readFile(new URL('../dist/assets/datasets.json',import.meta.url),'utf8'));
-const case514=datasets.cases.find(c=>c.id==='192514'),case840=datasets.cases.find(c=>c.id==='192840');
+const case514=datasets.cases[0],case840=datasets.cases[1];
 const count=(c,key)=>c.meshes[key].triangles.toLocaleString('en-US');
 const total=c=>(c.meshes.matrix_1.triangles+c.meshes.matrix_2.triangles).toLocaleString('en-US');
 const pad=i=>String(i).padStart(6,'0');
@@ -21,8 +21,8 @@ test('real data, matrices, playback, reconstruction, exports and local STL impor
  await page.getByRole('button',{name:'Matrix 1',exact:true}).click();
  await range(page,'frame-slider',0);await expect(page.locator('#original-frame')).toHaveText(pad(case514.frames[0].index));
  await range(page,'frame-slider',63);await expect(page.locator('#original-frame')).toHaveText(pad(case514.frames[63].index));
- await page.getByLabel('Predicted cortex overlay',{exact:false}).uncheck();await expect(page.locator('#image-label')).toHaveText('ORIGINAL B-MODE');
- await page.getByLabel('Predicted cortex overlay',{exact:false}).check();
+ await page.getByLabel('Target overlay',{exact:false}).uncheck();await expect(page.locator('#image-label')).toHaveText('ORIGINAL B-MODE');
+ await page.getByLabel('Target overlay',{exact:false}).check();
  await page.getByRole('button',{name:'Play sweep',exact:true}).click();await expect(page.getByRole('button',{name:'Pause sweep',exact:true})).toBeVisible();await expect(page.locator('#original-frame')).not.toHaveText(pad(case514.frames[63].index));await page.getByRole('button',{name:'Pause sweep',exact:true}).click();
  await page.getByRole('button',{name:'About the calibration matrices'}).click();await expect(page.getByRole('dialog')).toContainText('-50.816425');await page.getByRole('button',{name:'Close details'}).click();
  await page.getByRole('button',{name:'Front view'}).click();await page.getByRole('button',{name:'Top view'}).click();await page.getByRole('button',{name:'Side view'}).click();await page.getByRole('button',{name:'Oblique view'}).click();await page.getByRole('button',{name:'Fit model'}).click();
@@ -37,7 +37,7 @@ test('real data, matrices, playback, reconstruction, exports and local STL impor
  await page.locator('#stl-input').setInputFiles(path.join('dist',case514.meshes.matrix_1.file));await expect(page.locator('#surface-kind')).toHaveText('LOCAL FILE');await expect(page.locator('#model-dimensions')).toContainText('units');
  const invalid=Buffer.alloc(84);invalid.writeUInt32LE(0xffffffff,80);await page.locator('#stl-input').setInputFiles({name:'invalid.stl',mimeType:'application/octet-stream',buffer:invalid});await expect(page.locator('#toast')).toContainText('triangle count does not match');await expect(page.locator('#triangle-count')).toHaveText(count(case514,'matrix_1'));
  const ascii='solid test\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 10 0 0\nvertex 0 10 0\nendloop\nendfacet\nendsolid test';await page.locator('#stl-input').setInputFiles({name:'triangle.stl',mimeType:'application/octet-stream',buffer:Buffer.from(ascii)});await expect(page.locator('#triangle-count')).toHaveText('1');
- await page.locator('[data-case="192840"]').click();await expect(page.locator('#triangle-count')).toHaveText(count(case840,'matrix_1'),{timeout:90000});await expect(page.locator('#original-frame')).toHaveText(pad(case840.frames[31].index));await expect(page.locator('#download-stl')).toHaveAttribute('href',case840.meshes.matrix_1.file);await expect(page.locator('#reconstruct')).toBeEnabled({timeout:90000});
+ await page.locator(`[data-case="${case840.id}"]`).click();await expect(page.locator('#triangle-count')).toHaveText(count(case840,'matrix_1'),{timeout:90000});await expect(page.locator('#original-frame')).toHaveText(pad(case840.frames[31].index));await expect(page.locator('#download-stl')).toHaveAttribute('href',case840.meshes.matrix_1.file);await expect(page.locator('#reconstruct')).toBeEnabled({timeout:90000});
  expect(errors).toEqual([]);expect(requests.filter(r=>r.method!=='GET'&&r.method!=='HEAD')).toEqual([]);
 });
 

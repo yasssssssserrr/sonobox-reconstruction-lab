@@ -29,5 +29,5 @@ test('appearance persists, calibration controls retarget and details honor reduc
  await page.getByRole('button',{name:'How it works',exact:true}).focus();await page.keyboard.press('Enter');await expect(page.getByRole('dialog')).toBeVisible();expect(await page.getByRole('dialog').evaluate(el=>getComputedStyle(el).transform)).toBe('none');
  await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();await expect(page.getByRole('button',{name:'How it works',exact:true})).toBeFocused();
  await page.getByLabel('Reconstructed surface',{exact:true}).uncheck();await page.getByLabel('Reconstructed surface',{exact:true}).check();
- await expect(page.locator('#triangle-count')).toHaveText(datasets.cases.find(c=>c.id==='192514').meshes.matrix_1.triangles.toLocaleString('en-US'));expect(errors).toEqual([]);
+ await expect(page.locator('#triangle-count')).toHaveText(datasets.cases[0].meshes.matrix_1.triangles.toLocaleString('en-US'));expect(errors).toEqual([]);
 });
